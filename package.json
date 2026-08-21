@@ -1,0 +1,13 @@
+{
+  "name": "ai-autonomous-trading-agent",
+  "version": "1.0.0",
+  "description": "Autonomous AI-driven analytical decision agent.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0"
+  }
+}

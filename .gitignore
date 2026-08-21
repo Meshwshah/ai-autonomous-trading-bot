@@ -1,0 +1,21 @@
+node_modules/
+.env
+.env.*
+*.log
+*.db
+*.sqlite
+*.sqlite3
+keys/
+secrets/
+credentials/
+data/*
+!data/example_market.json
+*.bak
+*.backup
+*.old
+*.before-*
+.codex-backup/
+backups/
+
+# Internal project backups
+.internal-backup/

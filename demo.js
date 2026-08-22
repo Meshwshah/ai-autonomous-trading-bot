@@ -1,23 +1,22 @@
-const AIAnalyzer = require('./src/analysis/AIAnalyzer');
-const MomentumAnalyzer = require('./src/analysis/MomentumAnalyzer');
-const HistoryStore = require('./src/storage/HistoryStore');
+const StrategyEngine = require('./src/engine/StrategyEngine');
 
 console.log('--- AI Autonomous Trading Agent Demo ---');
 
-// Mock Data
-const mockData = { value: 0.65, volume: 150000, volatility: 0.8 };
-const history = [0.5, 0.52, 0.55, 0.58, 0.62];
+const scenarios = {
+  'Strong Uptrend': [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+  'Strong Downtrend': [20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10],
+  'Sideways Market': [10, 10.1, 9.9, 10, 10.1, 9.9, 10]
+};
 
-// Analysis
-const signal = AIAnalyzer.analyze(mockData);
-const momentum = MomentumAnalyzer.analyze(history);
+for (const [name, history] of Object.entries(scenarios)) {
+  const result = StrategyEngine.analyze(history);
 
-console.log('Signal:', signal);
-console.log('Momentum:', momentum);
+  console.log(`\n--- ${name} ---`);
+  console.log('Direction:', result.direction);
+  console.log('Score:', result.score);
+  console.log('Confidence:', result.confidence);
+  console.log('Consensus:', result.consensus);
+  console.log('Regime:', result.regime);
+}
 
-// Storage demo (memory-mapped)
-const store = new HistoryStore(':memory:');
-store.save(mockData);
-console.log('Data saved successfully.');
-
-console.log('--- Demo Complete ---');
+console.log('\n--- Demo Complete ---');
